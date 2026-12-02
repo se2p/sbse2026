@@ -1,0 +1,186 @@
+{
+  "features": [
+    {
+      "id": 0,
+      "name": "MobilePhone",
+      "parent": null,
+      "type": "root",
+      "cost": 0,
+      "value": 0
+    },
+    {
+      "id": 1,
+      "name": "Calls",
+      "parent": 0,
+      "type": "mandatory",
+      "cost": 2,
+      "value": 1
+    },
+    {
+      "id": 2,
+      "name": "Screen",
+      "parent": 0,
+      "type": "mandatory",
+      "cost": 5,
+      "value": 4
+    },
+    {
+      "id": 3,
+      "name": "BasicScreen",
+      "parent": 2,
+      "type": "xor",
+      "cost": 4,
+      "value": 3
+    },
+    {
+      "id": 4,
+      "name": "ColorScreen",
+      "parent": 2,
+      "type": "xor",
+      "cost": 2,
+      "value": 9
+    },
+    {
+      "id": 5,
+      "name": "HighResScreen",
+      "parent": 2,
+      "type": "xor",
+      "cost": 2,
+      "value": 10
+    },
+    {
+      "id": 6,
+      "name": "Media",
+      "parent": 0,
+      "type": "optional",
+      "cost": 7,
+      "value": 1
+    },
+    {
+      "id": 7,
+      "name": "Camera",
+      "parent": 6,
+      "type": "optional",
+      "cost": 1,
+      "value": 2
+    },
+    {
+      "id": 8,
+      "name": "MP3Player",
+      "parent": 6,
+      "type": "optional",
+      "cost": 4,
+      "value": 4
+    },
+    {
+      "id": 9,
+      "name": "Radio",
+      "parent": 6,
+      "type": "optional",
+      "cost": 9,
+      "value": 10
+    },
+    {
+      "id": 10,
+      "name": "Connectivity",
+      "parent": 0,
+      "type": "optional",
+      "cost": 1,
+      "value": 9
+    },
+    {
+      "id": 11,
+      "name": "WiFi",
+      "parent": 10,
+      "type": "optional",
+      "cost": 4,
+      "value": 9
+    },
+    {
+      "id": 12,
+      "name": "Bluetooth",
+      "parent": 10,
+      "type": "optional",
+      "cost": 7,
+      "value": 4
+    },
+    {
+      "id": 13,
+      "name": "Infrared",
+      "parent": 10,
+      "type": "optional",
+      "cost": 8,
+      "value": 10
+    },
+    {
+      "id": 14,
+      "name": "GPS",
+      "parent": 0,
+      "type": "optional",
+      "cost": 5,
+      "value": 1
+    },
+    {
+      "id": 15,
+      "name": "Navigation",
+      "parent": 14,
+      "type": "optional",
+      "cost": 3,
+      "value": 7
+    },
+    {
+      "id": 16,
+      "name": "Games",
+      "parent": 0,
+      "type": "optional",
+      "cost": 6,
+      "value": 5
+    },
+    {
+      "id": 17,
+      "name": "AppStore",
+      "parent": 0,
+      "type": "optional",
+      "cost": 3,
+      "value": 4
+    },
+    {
+      "id": 18,
+      "name": "CloudSync",
+      "parent": 17,
+      "type": "optional",
+      "cost": 6,
+      "value": 2
+    },
+    {
+      "id": 19,
+      "name": "BatterySaver",
+      "parent": 0,
+      "type": "optional",
+      "cost": 2,
+      "value": 7
+    }
+  ],
+  "constraints": [
+    {
+      "type": "requires",
+      "from": 5,
+      "to": 7
+    },
+    {
+      "type": "requires",
+      "from": 15,
+      "to": 11
+    },
+    {
+      "type": "requires",
+      "from": 18,
+      "to": 11
+    },
+    {
+      "type": "excludes",
+      "from": 16,
+      "to": 19
+    }
+  ]
+}

@@ -4,6 +4,7 @@ Search loops and operators stay in the notebooks. This module handles recording,
 replay and interruptible execution so those details do not fill RISE slides.
 """
 from collections import Counter
+from copy import deepcopy
 import hashlib
 import json
 import math
@@ -32,14 +33,16 @@ class FitnessRun:
 
     These early notebooks deliberately use a global problem definition. The
     context restores it on exit. New candidate objects are evaluated once;
-    selection and survivor comparisons reuse their recorded score. For suites,
-    cost=len counts individual test executions rather than suite evaluations.
+    selection and survivor comparisons reuse their recorded score. The cost
+    function supplies the work needed for a new evaluation, including zero
+    when it can be computed without further executions.
     """
 
-    def __init__(self, namespace, budget, maximize=True, cost=lambda _: 1):
+    def __init__(self, namespace, budget, maximize=True, cost=lambda _: 1, snapshot=deepcopy):
         if budget < 1:
             raise ValueError("The evaluation budget must be positive")
         self.namespace, self.budget, self.maximize, self.cost = namespace, budget, maximize, cost
+        self.snapshot = snapshot
         self.history, self.cache = [], {}
         self.best, self.best_fitness = None, -math.inf if maximize else math.inf
         self.used = self.calls = 0
@@ -55,20 +58,22 @@ class FitnessRun:
         return self
 
     def evaluate(self, candidate):
-        import copy
         cached = self.cache.get(id(candidate))
         if cached is not None and _unchanged(cached[1], candidate):
             return cached[2]
         work = self.cost(candidate)
-        if work > self.remaining or not self.remaining:
+        if work > self.remaining:
             raise BudgetExhausted()
         score = self.original(candidate)
-        self.cache[id(candidate)] = (candidate, copy.deepcopy(candidate), score)
+        self.cache[id(candidate)] = (candidate, self.snapshot(candidate), score)
         self.used += work
         self.calls += 1
         if self.best is None or (score > self.best_fitness if self.maximize else score < self.best_fitness):
-            self.best, self.best_fitness = copy.deepcopy(candidate), score
-        self.history.extend([self.best_fitness] * work)
+            self.best, self.best_fitness = self.snapshot(candidate), score
+        if work:
+            self.history.extend([self.best_fitness] * work)
+        elif self.history:
+            self.history[-1] = self.best_fitness
         return score
 
     def __exit__(self, kind, value, traceback):

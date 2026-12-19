@@ -1,0 +1,42 @@
+/* The JupyterLab presentation viewport follows browser zoom directly. */
+.rise-enabled .jp-NotebookPanel.reveal .jp-Notebook.slides {
+    inset: 0 !important;
+    transform: none !important;
+    transition: none;
+}
+
+.rise-enabled .jp-NotebookPanel.reveal .slides > section {
+    inset: 0 !important;
+    height: 100%;
+}
+
+.rise-enabled .jp-NotebookPanel.reveal .slides > section > section {
+    box-sizing: border-box;
+    inset: 0 !important;
+    height: 100%;
+    overflow: auto;
+    padding: clamp(16px, 3vw, 48px) clamp(20px, 5vw, 72px) 40px;
+}
+
+.rise-enabled .jp-NotebookPanel.reveal .slides .cm-content,
+.rise-enabled .jp-NotebookPanel.reveal .slides .jp-OutputArea-output pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Leave room for headings and input cells above plots. */
+.rise-enabled .jp-NotebookPanel.reveal .slides .jp-RenderedImage img {
+    display: block;
+    margin-block: 0;
+    max-height: min(500px, 62vh);
+}
+
+/* Classic RISE leaves room above the first cell inside the scaled canvas. */
+.rise-enabled .reveal:not(.jp-NotebookPanel) .slides > section {
+    margin-top: -80px;
+}
+
+/* Keep the seeded evolution loop together in classic RISE. */
+.rise-enabled .reveal:not(.jp-NotebookPanel) section:has(> .text_cell h3[id="MOSA-with-stagnation-triggered-seeding"]) .CodeMirror {
+    line-height: 1.2;
+}

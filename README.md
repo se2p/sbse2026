@@ -15,6 +15,8 @@ without running anything.
 | 4 | Selection, crossover, mutation and representation; island models and migration; one memetic example | [Evolutionary Search – Part 2](Evolutionary%20Search%20-%20Part%202.ipynb) ([rendered](rendered/Evolutionary%20Search%20-%20Part%202.md)) |
 | 6 | Pareto dominance, NSGA-II, crowding and indicators; release planning | [Multi-Objective Optimisation – Part 1](Multi-Objective%20Optimisation%20-%20Part%201.ipynb) ([rendered](rendered/Multi-Objective%20Optimisation%20-%20Part%201.md)) |
 | 7 | Constraints through product lines; penalty versus repair; SMS-EMOA as a contrast | [Multi-Objective Optimisation – Part 2](Multi-Objective%20Optimisation%20-%20Part%202.ipynb) ([rendered](rendered/Multi-Objective%20Optimisation%20-%20Part%202.md)) |
+| 8 | Coverage versus fault detection; branch distance, AVM and instrumentation; whole-suite fitness and bloat | [Search-Based Test Generation – Part 1](Search-Based%20Test%20Generation%20-%20Part%201.ipynb) ([rendered](rendered/Search-Based%20Test%20Generation%20-%20Part%201.md)) |
+| 9 | MOSA and MIO; CGI decoding; coverage plateaus, CodaMosa-style seeds and controlled evaluation | [Search-Based Test Generation – Part 2](Search-Based%20Test%20Generation%20-%20Part%202.ipynb) ([rendered](rendered/Search-Based%20Test%20Generation%20-%20Part%202.md)) |
 
 ## Running the notebooks
 
